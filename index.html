@@ -143,20 +143,21 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .job h3{font:600 18px/1.3 var(--body)}
 .co{margin:2px 0 10px;color:var(--muted);font-weight:500}
 .job ul{margin:0;padding-left:18px}
-.card{position:relative}
-.logo{position:absolute;top:16px;right:16px;display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .25s}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.logos .sep{font:400 12px var(--display);color:var(--muted)}
+.logo{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .25s}
 .card:hover .logo{transform:scale(1.06) rotate(-2deg)}
 .logo img{display:block;max-height:26px;max-width:96px;width:auto;height:auto}
+.logo.darkbg{background:#0087d9;border-color:#0087d9}
 .logo.mono{font:600 15px var(--display);color:#fff;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-.job .when,.job h3,.job .co{padding-right:130px}
-@media (max-width:620px){.job .when,.job h3,.job .co{padding-right:0}.logo{position:static;margin:0 0 12px;width:max-content}}
+
 .job li{margin:0 0 6px;max-width:66ch}
 </style>
 <section class="block"><div class="wrap">
   <h2>Experience</h2>
   <div class="tl" id="tl">
     <div class="fill" id="fill"></div>
-    <article class="job rv"><div class="card"><div class="logo" aria-hidden="true"><img src="https://www.lawencon.com/wp-content/uploads/2024/06/Logo.png" alt="Lawencon logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='L'"></div>
+    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://www.lawencon.com/wp-content/uploads/2024/06/Logo.png" alt="Lawencon logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='L'"></div><span class="sep">for</span><div class="logo" aria-hidden="true"><img src="https://www.pnm.co.id/files/uploads/resourcefile/attachment/2025/Jul/30/6889fce746548/pnm-main.png" alt="PNM logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='PNM'"></div></div>
       <p class="when">Apr 2025 to now</p>
       <h3>Software Engineer, Backend (Golang)</h3>
       <p class="co">PT Lawencon Internasional, for Permodalan Nasional Madani</p>
@@ -167,7 +168,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
         <li>Write unit tests and technical API documentation.</li>
       </ul>
     </div></article>
-    <article class="job rv"><div class="card"><div class="logo" aria-hidden="true"><img src="https://www.abishar.com/assests/img/logouuuuuuuuuu.png" alt="AbiShar Technologies logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='A'"></div>
+    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://www.abishar.com/assests/img/logouuuuuuuuuu.png" alt="AbiShar Technologies logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='A'"></div><span class="sep">for</span><div class="logo mono" aria-hidden="true">N</div></div>
       <p class="when">Sep 2024 to Mar 2025</p>
       <h3>Backend Go</h3>
       <p class="co">PT Abishar Technologies, for Nabati Indonesia</p>
@@ -177,7 +178,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
         <li>Set up monitoring and alerting with Grafana, Prometheus and Jaeger tracing.</li>
       </ul>
     </div></article>
-    <article class="job rv"><div class="card"><div class="logo mono" aria-hidden="true">AD</div>
+    <article class="job rv"><div class="card"><div class="logos"><div class="logo mono" aria-hidden="true">AD</div><span class="sep">for</span><div class="logo darkbg" aria-hidden="true"><img src="https://www.bpjsketenagakerjaan.go.id/newweb/images/logo-bpjamsostek.svg" alt="BPJS Ketenagakerjaan logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='BPJS'"></div></div>
       <p class="when">Apr 2023 to Apr 2024</p>
       <h3>Backend Go</h3>
       <p class="co">PT Adi Data Informatika and PT Abishar Technologies, for BPJS-TK</p>
@@ -188,7 +189,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
         <li>Built the Centralized Notification platform (email, SMS, push, in-app): tracker, webhook and log services in Go, with Kafka between services and MongoDB for notification logs.</li>
       </ul>
     </div></article>
-    <article class="job rv"><div class="card"><div class="logo" aria-hidden="true"><img src="https://p16-assets-sg.tokopedia-static.net/tos-alisg-i-cqp9s0kcd0-sg/assets-tokopedia-lite/v2/zeus/production/e5b8438b.svg" alt="Tokopedia logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='T'"></div>
+    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://p16-assets-sg.tokopedia-static.net/tos-alisg-i-cqp9s0kcd0-sg/assets-tokopedia-lite/v2/zeus/production/e5b8438b.svg" alt="Tokopedia logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='T'"></div></div>
       <p class="when">Sep 2021 to Dec 2022</p>
       <h3>Backend Go</h3>
       <p class="co">PT Tokopedia</p>

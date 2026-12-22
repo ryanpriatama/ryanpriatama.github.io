@@ -72,14 +72,24 @@ h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--acc
 .theme{position:absolute;top:18px;right:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;transition:transform .3s}
 .theme:hover{transform:rotate(25deg) scale(1.08)}
 .hero-rel{position:relative}
+.open{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:500 12.5px var(--display);color:var(--muted);animation:up .7s .05s both}
+.open .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:ping 2s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.links a.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 18px var(--glow)}
+.links a.cta:hover{color:#fff;box-shadow:0 12px 26px var(--glow);filter:brightness(1.06)}
+.skip-top{position:fixed;right:18px;bottom:18px;z-index:10;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:500 18px var(--display);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s,border-color .2s}
+.skip-top.show{opacity:1;pointer-events:auto}
+.skip-top:hover{transform:translateY(-3px);border-color:var(--accent)}
 </style>
 <header class="top"><div class="wrap hero-rel">
   <button class="theme" id="theme" aria-label="Switch light or dark theme">◐</button>
   <p class="tag">// profile.go</p>
+  <p class="open"><span class="dot"></span>Open to backend roles</p>
   <h1><span class="grad">Mohammad Ryan</span> Priatama</h1>
   <p class="role"><span id="role">Backend Engineer, Golang</span><span class="caret"></span></p>
   <p class="lede">Software engineer with almost 5 years of experience turning monoliths into scalable microservices. I build REST and gRPC services in Go, tune slow endpoints, and care about code that stays reliable in production. Based in Jakarta.</p>
   <ul class="links">
+    <li><a class="cta" href="Mohammad-Ryan-Priatama-CV.pdf" download>↓ Download CV</a></li>
     <li><a href="https://www.linkedin.com/in/ryanpriatama/">LinkedIn</a></li>
     <li><a href="https://github.com/ryanpriatama">GitHub</a></li>
     <li><a href="mailto:ryanpriatama81@gmail.com">ryanpriatama81@gmail.com</a></li>
@@ -168,6 +178,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
         <li>Moved the Kepesertaan system from a monolith to microservices for scalability and performance.</li>
         <li>Migrated internal app SMILE from PHP to Go, with unit, integration and penetration tests.</li>
         <li>Switched service-to-service calls from REST to gRPC.</li>
+        <li>Built the Centralized Notification platform (email, SMS, push, in-app): tracker, webhook and log services in Go, with Kafka between services and MongoDB for notification logs.</li>
       </ul>
     </div></article>
     <article class="job rv"><div class="card">
@@ -226,10 +237,11 @@ footer p{margin:0 0 6px}
 </style>
 <footer><div class="wrap"><div class="box">
   <h2>Open to backend roles in Jakarta</h2>
-  <p>Email: ryanpriatama81@gmail.com</p>
+  <p>Email: ryanpriatama81@gmail.com · <a href="Mohammad-Ryan-Priatama-CV.pdf" download>Download CV (PDF)</a></p>
   <p>LinkedIn: linkedin.com/in/ryanpriatama · GitHub: github.com/ryanpriatama</p>
 </div></div></footer>
 
+<button class="skip-top" id="top" aria-label="Back to top">↑</button>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,6 +256,7 @@ footer p{margin:0 0 6px}
   });
 
   // scroll progress bar and timeline fill
+  var topBtn=document.getElementById('top');topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
   var bar=document.getElementById('progress'),tl=document.getElementById('tl'),fill=document.getElementById('fill'),jobs=[].slice.call(document.querySelectorAll('.job'));
   function onScroll(){
     var h=document.documentElement.scrollHeight-innerHeight;
@@ -252,6 +265,7 @@ footer p{margin:0 0 6px}
     var p=Math.max(0,Math.min(r.height-12,mid-r.top));
     fill.style.height=p+'px';
     jobs.forEach(function(j){j.classList.toggle('on',j.getBoundingClientRect().top<mid)});
+    topBtn.classList.toggle('show',scrollY>600);
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 

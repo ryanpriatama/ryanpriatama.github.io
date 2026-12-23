@@ -2,367 +2,262 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ryan Priatama, Backend Engineer</title>
-<meta name="claude:search" content="Animated personal portfolio for a Golang backend engineer based in Indonesia with almost five years of experience. Has a typing hero, counting result tiles, a glowing timeline of work history, skill chips and contact links. Single-page resume site with light and dark themes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* layout idea: one reading column over a slow drifting glow, a Go struct that types itself, a timeline that draws as you scroll */
-:root{
-  --bg:#f4f8f8; --surface:#ffffff; --ink:#12212b; --muted:#566874; --line:#d8e3e5;
-  --accent:#0084a8; --accent2:#00a37a; --accent-soft:#dff1f5; --glow:rgba(0,132,168,.18);
-  --display:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:light;
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammad Ryan Priatama, backend engineer (Go)</title>
+<meta name="description" content="Backend engineer in Indonesia with almost 5 years of Go. Loan endpoints that answer about 45% sooner, a routing map that loads up to 5x faster, a monolith split into services.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ryanpriatama.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ryanpriatama.github.io/">
+<meta property="og:title" content="Mohammad Ryan Priatama, backend engineer (Go)">
+<meta property="og:description" content="Almost 5 years of making slow services fast. Open to backend roles, on-site or remote.">
+<meta property="og:image" content="https://ryanpriatama.github.io/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Mohammad Ryan Priatama next to his name">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/science-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/portrait.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/shapes.js">
+<link rel="modulepreload" href="js/shaders.js">
+<script type="module" src="js/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohammad Ryan Priatama",
+  "alternateName": "Ryan Priatama",
+  "jobTitle": "Software Engineer, Backend (Golang)",
+  "url": "https://ryanpriatama.github.io/",
+  "image": "https://ryanpriatama.github.io/img/portrait.jpg",
+  "email": "mailto:ryanpriatama81@gmail.com",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "IPB University" },
+  "knowsAbout": ["Go", "gRPC", "Redis", "Apache Kafka", "Microservices"],
+  "sameAs": ["https://www.linkedin.com/in/ryanpriatama/", "https://github.com/ryanpriatama"]
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1419; --surface:#13202a; --ink:#e6f0f4; --muted:#93a8b3; --line:#223641;
-    --accent:#4fd0ee; --accent2:#4fe0b0; --accent-soft:#12303c; --glow:rgba(79,208,238,.16); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b1419; --surface:#13202a; --ink:#e6f0f4; --muted:#93a8b3; --line:#223641;
-  --accent:#4fd0ee; --accent2:#4fe0b0; --accent-soft:#12303c; --glow:rgba(79,208,238,.16); color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:hidden}
-h1,h2,h3{text-wrap:balance;margin:0}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-/* revamp */
-.icons{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0;padding:0;list-style:none;animation:up .7s .4s both}
-.ic{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .2s,border-color .2s,box-shadow .25s}
-.ic svg{width:22px;height:22px}
-.ic:hover{color:var(--accent);border-color:var(--accent);box-shadow:0 10px 24px var(--glow)}
-.ic.cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;animation:pulse 2.6s ease-in-out infinite}
-.ic.cta:hover{color:#fff}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 10px transparent}}
-.ic::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font:500 12px var(--display);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.ic:hover::after,.ic:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-.icons.big{justify-content:center;gap:16px}
-.icons.big .ic{width:60px;height:60px;border-radius:18px}
-.icons.big .ic svg{width:26px;height:26px}
-.marquee{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;gap:42px;width:max-content;padding:14px 0;animation:slide 38s linear infinite;font:500 14px var(--display);color:var(--muted)}
-.track span::before{content:"◆";margin-right:42px;color:var(--accent);font-size:9px;vertical-align:2px}
-.marquee:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-.card,.stat{background-image:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),var(--glow),transparent 70%)}
-.rv2{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv2.in{opacity:1;transform:none}
-footer .box{text-align:center!important;padding:40px 26px!important}
-footer .tag{animation:none}
-footer .copy{text-align:center;margin:22px 0 0;font:400 12.5px var(--display)}
-@media (prefers-reduced-motion:reduce){.rv2{opacity:1;transform:none}}
-</style>
+</script>
 </head>
 <body>
-<style>
-.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9}
-.b1{width:420px;height:420px;background:var(--glow);top:-120px;left:-100px;animation:drift1 18s ease-in-out infinite alternate}
-.b2{width:380px;height:380px;background:rgba(0,163,122,.14);top:30%;right:-140px;animation:drift2 22s ease-in-out infinite alternate}
-.b3{width:340px;height:340px;background:var(--glow);bottom:-120px;left:25%;animation:drift1 26s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(120px,90px) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-140px,-70px) scale(.9)}}
-main,header,footer{position:relative;z-index:1}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left;transform:scaleX(0);z-index:10}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-</style>
-<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="progress" id="progress"></div>
 
-<style>
-header.top{padding:64px 0 48px}
-.tag{font:500 13px var(--display);color:var(--accent);letter-spacing:.04em;margin:0 0 14px;animation:up .7s both}
-h1{font:500 clamp(34px,6.4vw,58px)/1.08 var(--display);letter-spacing:-.02em;animation:up .7s .1s both}
-h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:200% center}}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.role{font-size:20px;color:var(--muted);margin:12px 0 0;animation:up .7s .2s both}
-.role .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lede{max-width:62ch;margin:22px 0 0;font-size:17px;animation:up .7s .3s both}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none;animation:up .7s .4s both}
-.links a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font:500 14px var(--display);transition:transform .2s,border-color .2s,box-shadow .2s,color .2s}
-.links a:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--accent);box-shadow:0 8px 20px var(--glow)}
-.struct{margin:32px 0 0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;font:400 13.5px/1.75 var(--display);overflow-x:auto;white-space:pre;min-height:11.2em;animation:up .7s .5s both}
-.struct .k{color:var(--accent)}.struct .c{color:var(--muted)}.struct .s{color:var(--accent2)}
-.struct .cur{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
-.theme{position:absolute;top:18px;right:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;transition:transform .3s}
-.theme:hover{transform:rotate(25deg) scale(1.08)}
-.hero-rel{position:relative}
-.hero-grid{display:grid;grid-template-columns:1fr 220px;gap:36px;align-items:center}
-.avatar{position:relative;width:220px;height:220px;border-radius:50%;animation:up .8s .25s both}
-.avatar::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:var(--glow);filter:blur(22px)}
-.avatar::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));animation:spin 14s linear infinite}
-.avatar img{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (max-width:700px){.hero-grid{grid-template-columns:1fr}.avatar{order:-1;width:150px;height:150px;margin-bottom:6px}}
-.open{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:500 12.5px var(--display);color:var(--muted);animation:up .7s .05s both}
-.open .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:ping 2s ease-out infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.links a.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 18px var(--glow)}
-.links a.cta:hover{color:#fff;box-shadow:0 12px 26px var(--glow);filter:brightness(1.06)}
-.skip-top{position:fixed;right:18px;bottom:18px;z-index:10;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:500 18px var(--display);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s,border-color .2s}
-.skip-top.show{opacity:1;pointer-events:auto}
-.skip-top:hover{transform:translateY(-3px);border-color:var(--accent)}
-</style>
-<header class="top"><div class="wrap hero-rel">
-  <button class="theme" id="theme" aria-label="Switch light or dark theme">◐</button>
-  <div class="hero-grid"><div class="hero-main">
-  <p class="tag">// profile.go</p>
-  <p class="open"><span class="dot"></span>Open to backend roles</p>
-  <h1><span class="grad">Mohammad Ryan</span> Priatama</h1>
-  <p class="role"><span id="role">Backend Engineer, Golang</span><span class="caret"></span></p>
-  <p class="lede">Software engineer with almost 5 years of experience turning monoliths into scalable microservices. I build REST and gRPC services in Go, tune slow endpoints, and care about code that stays reliable in production. Based in Indonesia, open to remote.</p>
-  <ul class="links icons">
-    <li><a class="ic cta" href="Mohammad-Ryan-Priatama-CV.pdf" download data-tip="Download CV" aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg></a></li>
-    <li><a class="ic" href="mailto:ryanpriatama81@gmail.com" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
-    <li><a class="ic" href="https://www.linkedin.com/in/ryanpriatama/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
-    <li><a class="ic" href="https://github.com/ryanpriatama" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-  </ul>
-  </div>
-  <div class="avatar"><img src="photo.jpg" alt="Photo of Mohammad Ryan Priatama" width="240" height="240" fetchpriority="high"></div></div>
-  <pre class="struct" id="struct" aria-label="Go struct describing Ryan: languages Go, SQL, JavaScript; transport REST, gRPC, Kafka, NSQ; stores MySQL, PostgreSQL, Scylla, Redis; almost 5 years"><span class="k">type</span> Engineer <span class="k">struct</span> {
-    Name       <span class="k">string</span>   <span class="c">// "Ryan Priatama"</span>
-    Languages  []<span class="k">string</span> <span class="c">// Go, SQL, JavaScript</span>
-    Transport  []<span class="k">string</span> <span class="c">// REST, gRPC, Kafka, NSQ</span>
-    Stores     []<span class="k">string</span> <span class="c">// MySQL, PostgreSQL, Scylla, Redis</span>
-    Years      <span class="k">float64</span>  <span class="c">// almost 5</span>
-}</pre>
-</div></header>
-<div class="marquee" aria-hidden="true"><div class="track"><span>Go</span><span>gRPC</span><span>REST</span><span>Kafka</span><span>RabbitMQ</span><span>NSQ</span><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>ScyllaDB</span><span>Cassandra</span><span>MongoDB</span><span>Grafana</span><span>Prometheus</span><span>Jaeger</span><span>AWS</span><span>GCP</span><span>Docker</span><span>Go</span><span>gRPC</span><span>REST</span><span>Kafka</span><span>RabbitMQ</span><span>NSQ</span><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>ScyllaDB</span><span>Cassandra</span><span>MongoDB</span><span>Grafana</span><span>Prometheus</span><span>Jaeger</span><span>AWS</span><span>GCP</span><span>Docker</span></div></div>
+<svg hidden aria-hidden="true">
+  <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+</svg>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<p id="caption"></p>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Ryan Priatama</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="motion" hidden aria-label="Pause motion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/><path class="play" d="M8 5v14l11-7z"/></svg></button>
+</header>
 
 <main>
-<style>
-section.block{padding:44px 0}
-h2{font:500 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 26px;display:flex;align-items:center;gap:14px}
-h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
-.stat::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .5s}
-.stat:hover{transform:translateY(-6px);box-shadow:0 14px 30px var(--glow);border-color:var(--accent)}
-.stat:hover::before{transform:scaleX(1)}
-.stat b{display:block;font:500 32px/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
-@keyframes rise{from{opacity:.25;transform:translateY(28px)}to{opacity:1;transform:none}}
-.rv{animation:rise .8s both;animation-timeline:view();animation-range:entry 0% entry 40%}
-@supports not (animation-timeline:view()){.rv{animation:none}}
-</style>
-<section class="block"><div class="wrap">
-  <h2>Results</h2>
-  <div class="stats">
-    <div class="stat rv"><b data-n="45" data-pre="~" data-suf="%">~45%</b><span>faster API response from Redis and in-memory caching (PNM)</span></div>
-    <div class="stat rv"><b data-n="20" data-pre="~" data-suf="%">~20%</b><span>less database load on high-traffic endpoints</span></div>
-    <div class="stat rv"><b data-n="7" data-pre="up to " data-suf="x">up to 7x</b><span>faster download target API, map API up to 5x (Nabati RMS)</span></div>
-    <div class="stat rv"><b data-n="48.45" data-pre="+" data-suf="%" data-dec="2">+48.45%</b><span>orders from the smart reply feature (Tokopedia)</span></div>
+
+<section class="hero" id="top" data-scene="1">
+  <h1><span>Mohammad</span> <span>Ryan</span> <span>Priatama</span></h1>
+  <p class="hero-role">Software Engineer, Backend (Golang)</p>
+  <p class="lede">I make slow services fast. In almost 5 years: loan endpoints that answer about 45% sooner, a routing map that loads up to 5x faster, and a membership monolith split into services.</p>
+  <ul class="icons">
+    <li><a class="icon main" href="Mohammad-Ryan-Priatama-CV.pdf" download data-tip="Download CV" aria-label="Download CV"><svg><use href="#i-cv"/></svg></a></li>
+    <li><a class="icon" href="mailto:ryanpriatama81@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+    <li><a class="icon" href="https://www.linkedin.com/in/ryanpriatama/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+    <li><a class="icon" href="https://github.com/ryanpriatama" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+  </ul>
+  <p class="open">Open to backend roles, on-site or remote. Based in Indonesia.</p>
+  <p id="hint"></p>
+  <picture class="portrait">
+    <source srcset="img/portrait.webp" type="image/webp">
+    <img src="img/portrait.jpg" width="1086" height="1448" loading="lazy" alt="Mohammad Ryan Priatama, arms crossed, in a black shirt">
+  </picture>
+</section>
+
+<div id="work">
+
+<article class="job" data-scene="2">
+  <header class="intro">
+    <h2>Work, before and after</h2>
+    <p>From here on, every dot is a request. <span class="hot">Orange</span> ones are waiting, <span class="cool">blue</span> ones are quick. Each system opens the way it was, then shows what changed.</p>
+  </header>
+
+  <div class="logos">
+    <span class="plate"><img src="logos/lawencon.webp" alt="Lawencon" width="119" height="26" loading="lazy"></span>
+    <span class="for">for</span>
+    <span class="plate"><img src="logos/pnm.webp" alt="PNM, Permodalan Nasional Madani" width="78" height="30" loading="lazy"></span>
   </div>
-</div></section>
+  <p class="when">Apr 2025 to now</p>
+  <h3>A cache in front of the busiest loan endpoints</h3>
+  <p class="who">Software Engineer, Backend (Golang)<br>PT Lawencon Internasional, for Permodalan Nasional Madani</p>
 
-<style>
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl .fill{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(var(--accent),var(--accent2));box-shadow:0 0 10px var(--accent)}
-.job{position:relative;padding:0 0 30px}
-.job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .4s,background .4s,box-shadow .4s}
-.job.on::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px var(--glow)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateX(6px);border-color:var(--accent);box-shadow:0 10px 26px var(--glow)}
-.when{font:400 13px var(--display);color:var(--accent);margin:0 0 6px}
-.job h3{font:600 18px/1.3 var(--body)}
-.co{margin:2px 0 10px;color:var(--muted);font-weight:500}
-.job ul{margin:0;padding-left:18px}
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
-.logos .sep{font:400 12px var(--display);color:var(--muted)}
-.logo{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .25s}
-.card:hover .logo{transform:scale(1.06) rotate(-2deg)}
-.logo img{display:block;max-height:26px;max-width:96px;width:auto;height:auto}
-.logo.darkbg{background:#0087d9;border-color:#0087d9}
-.logo.mono{font:600 15px var(--display);color:#fff;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-
-.job li{margin:0 0 6px;max-width:66ch}
-</style>
-<section class="block"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="tl" id="tl">
-    <div class="fill" id="fill"></div>
-    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://www.lawencon.com/wp-content/uploads/2024/06/Logo.png" alt="Lawencon logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='L'"></div><span class="sep">for</span><div class="logo" aria-hidden="true"><img src="logos/pnm.png" alt="PNM logo" loading="lazy" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='PNM'"></div></div>
-      <p class="when">Apr 2025 to now</p>
-      <h3>Software Engineer, Backend (Golang)</h3>
-      <p class="co">PT Lawencon Internasional, for Permodalan Nasional Madani</p>
-      <ul>
-        <li>Build and maintain REST and gRPC services in Go across microservices (prospect, survey, pipeline, diary AOM) for an individual loan platform used by back-office and mobile apps.</li>
-        <li>Cut database load by about 20% and response time by about 45% with Redis and in-memory caching, and parallelized cross-service calls with errgroup.</li>
-        <li>Built token-based authorization by branch, unit and role, enforced through shared middleware.</li>
-        <li>Write unit tests and technical API documentation.</li>
-      </ul>
-    </div></article>
-    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://www.abishar.com/assests/img/logouuuuuuuuuu.png" alt="AbiShar Technologies logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='A'"></div><span class="sep">for</span><div class="logo" aria-hidden="true"><img src="logos/nabati.png" alt="Nabati logo" loading="lazy" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='N'"></div></div>
-      <p class="when">Sep 2024 to Mar 2025</p>
-      <h3>Software Engineer, Backend (Golang)</h3>
-      <p class="co">PT Abishar Technologies, for Nabati Indonesia</p>
-      <ul>
-        <li>Developed and optimized APIs for data sync, customer lists and map visualizations on the Routing Management System.</li>
-        <li>Made routing map responses up to 5x faster and the download target outlet API up to 7x faster.</li>
-        <li>Set up monitoring and alerting with Grafana, Prometheus and Jaeger tracing.</li>
-      </ul>
-    </div></article>
-    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="logos/adidata.png" alt="Adidata logo" loading="lazy" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='AD'"></div><span class="sep">for</span><div class="logo" aria-hidden="true"><img src="logos/bpjs.png" alt="BPJS Ketenagakerjaan logo" loading="lazy" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='BPJS'"></div></div>
-      <p class="when">Apr 2023 to Apr 2024</p>
-      <h3>Software Engineer, Backend (Golang)</h3>
-      <p class="co">PT Adi Data Informatika and PT Abishar Technologies, for BPJS-TK</p>
-      <ul>
-        <li>Moved the Kepesertaan system from a monolith to microservices for scalability and performance.</li>
-        <li>Migrated internal app SMILE from PHP to Go, with unit, integration and penetration tests.</li>
-        <li>Switched service-to-service calls from REST to gRPC.</li>
-        <li>Built the Centralized Notification platform (email, SMS, push, in-app): tracker, webhook and log services in Go, with Kafka between services and MongoDB for notification logs.</li>
-      </ul>
-    </div></article>
-    <article class="job rv"><div class="card"><div class="logos"><div class="logo" aria-hidden="true"><img src="https://p16-assets-sg.tokopedia-static.net/tos-alisg-i-cqp9s0kcd0-sg/assets-tokopedia-lite/v2/zeus/production/e5b8438b.svg" alt="Tokopedia logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.className='logo mono';this.parentNode.textContent='T'"></div></div>
-      <p class="when">Sep 2021 to Dec 2022</p>
-      <h3>Software Engineer, Backend (Golang)</h3>
-      <p class="co">PT Tokopedia</p>
-      <ul>
-        <li>Led Broadcast Bundling: seller orders up 2%, and 64.75% of unique shops reused broadcast chat afterwards.</li>
-        <li>Led Broadcast Flash Sale: shop traffic up 61%, with 74% of unique shops reusing it.</li>
-        <li>Shipped an intelligent reply feature that lifted orders by 48.45%.</li>
-        <li>Ran compaction and repair on Cassandra and Scylla, and migrated 50,000+ records to ScyllaDB.</li>
-      </ul>
-    </div></article>
+  <div class="controls">
+  <fieldset class="switch">
+    <legend>Compare the system</legend>
+    <label><input type="radio" name="s2" value="0" checked><span>Cache off</span></label>
+    <label><input type="radio" name="s2" value="1"><span>Cache on</span></label>
+  </fieldset>
   </div>
-</div></section>
-
-<style>
-.skills{display:grid;grid-template-columns:140px 1fr;gap:14px 24px;margin:0}
-.skills dt{font:400 13px/2 var(--display);color:var(--muted)}
-.skills dd{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.chips li{padding:4px 12px;background:var(--accent-soft);border:1px solid transparent;border-radius:999px;font-size:14px;transition:transform .2s,border-color .2s,background .2s,color .2s;cursor:default}
-.chips li:hover{transform:translateY(-3px) scale(1.07);border-color:var(--accent);color:var(--accent)}
-@media (max-width:620px){.skills{grid-template-columns:1fr;gap:4px}.skills dd{margin-bottom:14px}}
-</style>
-<section class="block"><div class="wrap">
-  <h2>Skills</h2>
-  <dl class="skills rv">
-    <dt>Languages</dt><dd><ul class="chips"><li>Golang</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></dd>
-    <dt>Databases</dt><dd><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>MariaDB</li><li>Oracle</li><li>SQL Server</li><li>Scylla</li><li>Cassandra</li><li>MongoDB</li><li>Redis</li></ul></dd>
-    <dt>Services</dt><dd><ul class="chips"><li>REST</li><li>gRPC</li><li>GraphQL</li><li>WebSocket</li><li>Kafka</li><li>RabbitMQ</li><li>NSQ</li></ul></dd>
-    <dt>Cloud</dt><dd><ul class="chips"><li>AWS</li><li>GCP</li><li>OpenShift</li></ul></dd>
-    <dt>Observability</dt><dd><ul class="chips"><li>Grafana</li><li>Prometheus</li><li>Jaeger</li><li>New Relic</li><li>Datadog</li><li>Dynatrace</li><li>Scalyr</li></ul></dd>
-    <dt>Tooling</dt><dd><ul class="chips"><li>Git</li><li>GitHub</li><li>GitLab</li><li>Jenkins</li><li>Jira</li><li>Postman</li><li>PagerDuty</li></ul></dd>
+  <dl class="meters">
+    <div style="--before:100;--after:55"><dt>lower response time</dt><dd>~45%</dd></div>
+    <div style="--before:100;--after:80"><dt>lower database load</dt><dd>~20%</dd></div>
   </dl>
-</div></section>
+  <ul class="did">
+    <li>Build and maintain REST and gRPC services in Go for an individual loan platform (prospect, survey, pipeline, diary AOM), used by back-office and mobile apps.</li>
+    <li>Run cross-service calls in parallel with errgroup.</li>
+    <li>Built token-based authorization by branch, unit and role, enforced in shared middleware.</li>
+    <li>Write unit tests and technical API documentation.</li>
+  </ul>
+</article>
 
-<style>
-.edu .card h3{font:600 18px/1.3 var(--body)}
-.edu .card p{margin:4px 0 0;color:var(--muted)}
-.edu-card{display:flex;align-items:center;gap:18px}
-.edu-logo{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px var(--glow);transition:transform .5s}
-.edu-card:hover .edu-logo{transform:rotate(-12deg) scale(1.08)}
-.edu-logo img{width:100%;height:100%;object-fit:cover}
-.edu-logo.mono{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font:600 14px var(--display)}
-</style>
-<section class="block"><div class="wrap edu">
-  <h2>Education</h2>
-  <div class="card rv edu-card"><div class="edu-logo"><img src="https://id.wikipedia.org/wiki/Special:FilePath/Logo_IPB.png?width=160" alt="IPB University logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('mono');this.parentNode.textContent='IPB'"></div><div><h3>IPB University (Bogor Agricultural University)</h3><p>Bachelor of Science in Physics, GPA 3.59 / 4.0</p></div></div>
-</div></section>
-</main>
+<article class="job" data-scene="3">
+  <div class="logos">
+    <span class="plate"><img src="logos/abishar.webp" alt="AbiShar Technologies" width="143" height="22" loading="lazy"></span>
+    <span class="for">for</span>
+    <span class="plate"><img src="logos/nabati.webp" alt="Nabati" width="52" height="32" loading="lazy"></span>
+  </div>
+  <p class="when">Sep 2024 to Mar 2025</p>
+  <h3>A routing map that loads up to 5x faster</h3>
+  <p class="who">Software Engineer, Backend (Golang)<br>PT Abishar Technologies, for Nabati Indonesia</p>
 
-<style>
-footer{padding:20px 0 64px;color:var(--muted);font-size:14px}
-footer .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:left;position:relative;overflow:hidden}
-footer .box::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,var(--glow) 50%,transparent 70%);background-size:250% 100%;animation:sweep 5s linear infinite;pointer-events:none}
-@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
-footer h2{margin:0 0 10px;color:var(--ink);font:500 22px var(--display);text-transform:none;letter-spacing:0;display:block}
-footer h2::after{display:none}
-footer p{margin:0 0 6px}
-</style>
-<footer><div class="wrap"><div class="box rv">
-  <p class="tag">// let's talk</p>
+  <div class="controls">
+  <fieldset class="switch">
+    <legend>Compare the system</legend>
+    <label><input type="radio" name="s3" value="0" checked><span>Before</span></label>
+    <label><input type="radio" name="s3" value="1"><span>After</span></label>
+  </fieldset>
+  </div>
+  <dl class="meters">
+    <div style="--before:100;--after:20"><dt>faster routing map responses</dt><dd><small>up to</small>5x</dd></div>
+    <div style="--before:100;--after:14.3"><dt>faster target outlet downloads</dt><dd><small>up to</small>7x</dd></div>
+  </dl>
+  <ul class="did">
+    <li>Developed and optimized the Routing Management System's APIs for data sync, customer lists and map visualizations.</li>
+    <li>Set up monitoring and alerting with Grafana and Prometheus, and distributed tracing with Jaeger.</li>
+  </ul>
+</article>
+
+<article class="job" data-scene="4">
+  <div class="logos">
+    <span class="plate"><img src="logos/adidata.webp" alt="Adidata" width="114" height="18" loading="lazy"></span>
+    <span class="for">for</span>
+    <span class="plate"><img src="logos/bpjs.webp" alt="BPJS Ketenagakerjaan" width="134" height="30" loading="lazy"></span>
+  </div>
+  <p class="when">Apr 2023 to Apr 2024</p>
+  <h3>One membership monolith, split into services</h3>
+  <p class="who">Software Engineer, Backend (Golang)<br>PT Adi Data Informatika and PT Abishar Technologies, for BPJS Ketenagakerjaan</p>
+
+  <div class="controls">
+  <fieldset class="switch">
+    <legend>Compare the system</legend>
+    <label><input type="radio" name="s4" value="0" checked><span>Monolith</span></label>
+    <label><input type="radio" name="s4" value="1"><span>Microservices</span></label>
+  </fieldset>
+  </div>
+  <ul class="did">
+    <li>Moved the Kepesertaan (membership) system from a monolith to microservices, for scalability and performance.</li>
+    <li>Switched service-to-service calls from REST to gRPC.</li>
+    <li>Migrated the internal app SMILE from PHP to Go, with unit, integration and penetration tests.</li>
+  </ul>
+</article>
+
+<section class="job part" data-scene="5">
+  <p class="when">Also for BPJS Ketenagakerjaan</p>
+  <h3>One event in, four channels out</h3>
+  <p class="who">Centralized Notification sends email, SMS, push and in-app messages from one platform.</p>
+  <div class="controls"><button type="button" class="send">Send a notification</button></div>
+  <ul class="did">
+    <li>Built its tracker, webhook and log services in Go.</li>
+    <li>Used Kafka between the services, and MongoDB for the notification logs.</li>
+  </ul>
+</section>
+
+<article class="job" data-scene="6">
+  <div class="logos">
+    <span class="plate"><img src="logos/tokopedia.webp" alt="Tokopedia" width="120" height="26" loading="lazy"></span>
+  </div>
+  <p class="when">Sep 2021 to Dec 2022</p>
+  <h3>Broadcast chat that shops kept coming back to</h3>
+  <p class="who">Software Engineer, Backend (Golang)<br>PT Tokopedia</p>
+
+  <div class="controls">
+  <fieldset class="switch">
+    <legend>Compare the system</legend>
+    <label><input type="radio" name="s6" value="0" checked><span>Before</span></label>
+    <label><input type="radio" name="s6" value="1"><span>After</span></label>
+  </fieldset>
+  <button type="button" class="send">Send a broadcast</button>
+  </div>
+  <dl class="meters">
+    <div style="--before:62.1;--after:100"><dt>shop traffic (Flash Sale)</dt><dd>+61%</dd></div>
+    <div style="--before:67.4;--after:100"><dt>orders (intelligent reply)</dt><dd>+48.45%</dd></div>
+  </dl>
+  <ul class="did">
+    <li>Led Broadcast Flash Sale. 74% of unique shops used broadcast chat again after their first sale.</li>
+    <li>Led Broadcast Bundling. Seller orders rose 2%, and 64.75% of unique shops used broadcast chat again.</li>
+    <li>Ran compaction and repair on Cassandra and ScyllaDB, and migrated 50,000+ records to ScyllaDB.</li>
+  </ul>
+</article>
+
+</div>
+
+<section class="stack" id="stack" data-scene="7">
+  <h2>What I work with</h2>
+  <ul class="tools">
+    <li><button type="button" data-word="Go" aria-pressed="true">Go</button><span>Every backend role since 2021</span></li>
+    <li><button type="button" data-word="gRPC">gRPC</button><span>Service calls at BPJS Ketenagakerjaan and PNM</span></li>
+    <li><button type="button" data-word="Redis">Redis</button><span>Caching for PNM's busiest loan endpoints</span></li>
+    <li><button type="button" data-word="Kafka">Kafka</button><span>Between the services of the notification platform</span></li>
+    <li><button type="button" data-word="MongoDB">MongoDB</button><span>Notification logs</span></li>
+    <li><button type="button" data-word="ScyllaDB">ScyllaDB</button><span>A 50,000+ record migration at Tokopedia</span></li>
+    <li><button type="button" data-word="Cassandra">Cassandra</button><span>Compaction and repair at Tokopedia</span></li>
+    <li><button type="button" data-word="Grafana">Grafana</button><span>Monitoring for Nabati's routing system, with Prometheus</span></li>
+    <li><button type="button" data-word="Jaeger">Jaeger</button><span>Tracing across the same system</span></li>
+  </ul>
+  <h3>Also in the toolbox</h3>
+  <dl class="also">
+    <div><dt>Databases</dt><dd>MySQL, PostgreSQL, MariaDB, Oracle, SQL Server</dd></div>
+    <div><dt>APIs and messaging</dt><dd>REST, GraphQL, WebSocket, RabbitMQ, NSQ</dd></div>
+    <div><dt>Platform</dt><dd>AWS, GCP, OpenShift, Docker, Jenkins</dd></div>
+    <div><dt>Monitoring</dt><dd>New Relic, Datadog, Dynatrace, Scalyr, PagerDuty</dd></div>
+    <div><dt>Every day</dt><dd>Git, GitHub, GitLab, Jira, Postman, JavaScript, HTML, CSS</dd></div>
+  </dl>
+  <h3 class="edu-title">Education</h3>
+  <div class="edu">
+    <span class="plate round"><img src="logos/ipb.webp" alt="" width="56" height="56" loading="lazy"></span>
+    <p><strong>IPB University (Bogor Agricultural University)</strong><br>Bachelor of Science in Physics, GPA 3.59 / 4.0</p>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-scene="8">
   <h2>Open to backend roles, on-site or remote</h2>
   <ul class="icons big">
-    <li><a class="ic cta" href="Mohammad-Ryan-Priatama-CV.pdf" download data-tip="Download CV" aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg></a></li>
-    <li><a class="ic" href="mailto:ryanpriatama81@gmail.com" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
-    <li><a class="ic" href="https://www.linkedin.com/in/ryanpriatama/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
-    <li><a class="ic" href="https://github.com/ryanpriatama" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+    <li><a class="icon main" href="Mohammad-Ryan-Priatama-CV.pdf" download data-tip="Download CV" aria-label="Download CV"><svg><use href="#i-cv"/></svg></a></li>
+    <li><a class="icon" href="mailto:ryanpriatama81@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+    <li><a class="icon" href="https://www.linkedin.com/in/ryanpriatama/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+    <li><a class="icon" href="https://github.com/ryanpriatama" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
   </ul>
-</div><p class="copy">© 2026 Ryan Priatama · built with Go energy</p></div></footer>
+  <footer>
+    <p>© 2026 Mohammad Ryan Priatama</p>
+    <p id="telemetry"></p>
+  </footer>
+</section>
 
-<button class="skip-top" id="top" aria-label="Back to top">↑</button>
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root=document.documentElement;
-
-  // theme toggle
-  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
-  document.getElementById('theme').addEventListener('click',function(){
-    var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-    var next=dark?'light':'dark';root.setAttribute('data-theme',next);
-    try{localStorage.setItem('theme',next)}catch(e){}
-  });
-
-  // scroll progress bar and timeline fill
-  var topBtn=document.getElementById('top');topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
-  var bar=document.getElementById('progress'),tl=document.getElementById('tl'),fill=document.getElementById('fill'),jobs=[].slice.call(document.querySelectorAll('.job'));
-  function onScroll(){
-    var h=document.documentElement.scrollHeight-innerHeight;
-    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
-    var r=tl.getBoundingClientRect(),mid=innerHeight*0.6;
-    var p=Math.max(0,Math.min(r.height-12,mid-r.top));
-    fill.style.height=p+'px';
-    jobs.forEach(function(j){j.classList.toggle('on',j.getBoundingClientRect().top<mid)});
-    topBtn.classList.toggle('show',scrollY>600);
-  }
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-  // spotlight on cards
-  document.querySelectorAll('.card,.stat').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-  // staggered reveal
-  var els=document.querySelectorAll('.job,.stat,.skills dt,.skills dd,.edu .card,h2');
-  els.forEach(function(el,i){el.classList.add('rv2');el.style.transitionDelay=((i%4)*70)+'ms'});
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.15});
-  els.forEach(function(el){ro.observe(el)});
-  if(reduce)return;
-  // magnetic icons
-  document.querySelectorAll('.ic').forEach(function(a){
-    a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.transform='translate('+((e.clientX-r.left-r.width/2)*.3)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px) scale(1.08)'});
-    a.addEventListener('pointerleave',function(){a.style.transform=''});
-  });
-
-  // rotating role title
-  var roles=['Backend Engineer, Golang','gRPC and REST services','Microservices builder','Performance tuner'],ri=0,el=document.getElementById('role');
-  function typeTo(text,done){
-    var cur=el.textContent,i=cur.length;
-    (function del(){ if(i>0){el.textContent=cur.slice(0,--i);setTimeout(del,22)} else add(0) })();
-    function add(n){ if(n<=text.length){el.textContent=text.slice(0,n);setTimeout(function(){add(n+1)},45)} else setTimeout(done,2200) }
-  }
-  setTimeout(function loop(){ritself()},2600);
-  function ritself(){ri=(ri+1)%roles.length;typeTo(roles[ri],ritself)}
-
-  // count-up when stat tiles come into view
-  function fmt(el,v){var d=+el.dataset.dec||0;el.textContent=(el.dataset.pre||'')+v.toFixed(d)+(el.dataset.suf||'')}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;io.unobserve(e.target);
-    var b=e.target,end=+b.dataset.n,t0=performance.now();
-    (function step(t){var k=Math.min(1,(t-t0)/1200),v=end*(1-Math.pow(1-k,3));fmt(b,v);if(k<1)requestAnimationFrame(step);else fmt(b,end)})(t0);
-  })},{threshold:.6});
-  document.querySelectorAll('.stat b').forEach(function(b){io.observe(b)});
-
-  // tilt on stat tiles
-  document.querySelectorAll('.stat').forEach(function(c){
-    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='translateY(-6px) perspective(600px) rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg)'});
-    c.addEventListener('pointerleave',function(){c.style.transform=''});
-  });
-})();
-</script>
+</main>
 </body>
 </html>

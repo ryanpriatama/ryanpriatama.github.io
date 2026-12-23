@@ -70,6 +70,7 @@ let stage, labels = [];
 let playing = true, frame = 0, last = 0;
 let position = 0;                 // where we are between scenes, 1 is the portrait
 let intro = 0, developed = 0;     // dots arriving, then the photograph appearing
+let stutters = 0;                 // very slow frames seen while that happens
 let load = 0, resting = 0;        // the sales map's own cycle
 const want = new Float32Array(9); // state each scene is heading for
 const pointer = { x: 0, y: 0, strength: 0, yaw: 0, pitch: 0, inside: false };
@@ -241,6 +242,8 @@ function tick(now) {
   const raw = (now - last) / 1000;
   last = now;
   const dt = clamp(raw || 0, 0, .05), goal = scrolled();
+  // A throttled tab or a very slow machine should not keep anyone waiting for the portrait.
+  if (developed < 1 && raw > .25 && ++stutters > 1) { intro = developed = 1; position = goal; }
   if (intro < 1) {                // the portrait gathers, unless the visitor is already on the way
     intro = Math.min(1, intro + dt / (goal > 1.05 ? .5 : 2.3));
     position = ease(intro);

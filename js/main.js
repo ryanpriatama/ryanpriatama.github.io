@@ -37,7 +37,7 @@ const SCENES = {
   },
   4: {
     yaw: -.62, pitch: .45, size: [2.75, 2.75], lift: .02,
-    names: [['Monolith', 0, .74, 0, 'before'], ['Services, calling each other over gRPC', 0, 1.13, 0, 'after']],
+    names: [['Monolith', 0, .90, 0, 'before'], ['Services, calling each other over gRPC', 0, 1.13, 0, 'after']],
     caption: ['Everything queues at one door.', 'Each service takes its own requests.'],
   },
   5: {

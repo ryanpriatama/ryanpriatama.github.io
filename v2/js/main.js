@@ -241,11 +241,30 @@ $('[data-rig=mobile]').addEventListener('pointerleave', () => pick(-1));
 /* ---------- follow a marble: the dot of the i falls, and the page falls with it ---------- */
 const tag = $('#tag'),
   note = $('#note');
+let leaving = 0;
+const keepNote = () => {
+  clearTimeout(leaving);
+  note.classList.remove('leaving');
+};
+const dropNote = () => {
+  keepNote();
+  note.hidden = true;
+};
+// Once you have arrived the note leaves by itself, but never from under the pointer or the keyboard.
+const leaveIn = ms => {
+  keepNote();
+  leaving = setTimeout(() => {
+    if (note.matches(':hover, :focus-within')) return leaveIn(2000);
+    note.classList.add('leaving');
+    leaving = setTimeout(dropNote, 400);
+  }, ms);
+};
 $('#ride').addEventListener('click', () => {
   if (!M || rider) return;
   if (paused) $('#motion').click();
   rider = { ball: M.list[0].release(), t: 0, y: scrollY };
   root.classList.add('riding');
+  keepNote();
   note.hidden = false;
   tag.hidden = false;
   $('#note-end').textContent = 'Stop';
@@ -281,17 +300,18 @@ function arrived() {
   $('#note-time').textContent = t + ' s';
   $('#note-end').textContent = 'Close';
   stop(true);
+  leaveIn(7000);
 }
 function stop(keep) {
   rider = null;
   speed = 1;
   root.classList.remove('riding');
   tag.hidden = true;
-  if (!keep) note.hidden = true;
+  if (!keep) dropNote();
 }
 $('#note-end').addEventListener('click', () => {
   if (rider) stop();
-  note.hidden = true;
+  dropNote();
 });
 for (const type of ['wheel', 'touchmove'])
   addEventListener(
